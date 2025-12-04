@@ -1,0 +1,36 @@
+
+
+{% extends 'Dashboard.html' %}
+
+{% block content %}
+
+
+<table class="table">
+
+  <thead>
+    <tr>
+      <th scope="col">Food Name</th>
+      <th scope="col">Token Number</th>
+      <th scope="col">Style</th>
+        <th scope="col">Price</th>
+         <th scope="col">Delete</th>
+         <th scope="col">Update</th>
+
+    </tr>
+  </thead>
+    {% for i in data %}
+  <tbody>
+    <tr>
+      <td>{{i.food_name}}</td>
+      <td>{{i.token_no}}</td>
+      <td>{{i.style}}</td>
+      <td>{{i.price}}</td>
+        <td><a href = "{% url 'Delete_data' i.id %}" class="btn btn-primary">delete</a></td>
+        <td><a href = "{% url 'update_data' i.id %}" class="btn btn-primary">update</a></td>
+
+    </tr>
+  </tbody>
+    {% endfor %}
+</table>
+
+ {% endblock %}
